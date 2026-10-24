@@ -1,69 +1,239 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
+import React, { useState } from "react";
+import { useRouter } from "next/navigation";
+import TopBar from "@/components/common/TopBar";
+import Navbar from "@/components/common/Navbar";
+import HeroSection from "@/components/hero/HeroSection";
+import AppointmentSearchPanel from "@/components/search/AppointmentSearchPanel";
+import SpecialtiesSection from "@/components/specialties/SpecialtiesSection";
+import DoctorsSection from "@/components/doctors/DoctorsSection";
+import VeloraStandardSection from "@/components/standard/VeloraStandardSection";
+import AppointmentCTASection from "@/components/cta/AppointmentCTASection";
+import Footer from "@/components/footer/Footer";
+
+import DoctorProfileModal from "@/components/modals/DoctorProfileModal";
+import PatientPortalModal from "@/components/modals/PatientPortalModal";
+import SpecialtyDetailModal from "@/components/modals/SpecialtyDetailModal";
+import StandardDetailModal from "@/components/modals/StandardDetailModal";
+
+import { DOCTORS, SPECIALTIES } from "@/data/veloraData";
+
+export default function HomePage() {
+  const router = useRouter();
+  // Modal states
+  const [profileModalOpen, setProfileModalOpen] = useState(false);
+  const [selectedDoctorForProfile, setSelectedDoctorForProfile] = useState(null);
+
+  const [portalModalOpen, setPortalModalOpen] = useState(false);
+
+  const [specialtyModalOpen, setSpecialtyModalOpen] = useState(false);
+  const [selectedSpecialtyForModal, setSelectedSpecialtyForModal] = useState(null);
+
+  const [standardModalOpen, setStandardModalOpen] = useState(false);
+  const [selectedStandardFeature, setSelectedStandardFeature] = useState(null);
+
+  // Doctors filtering state from search
+  const [filteredDoctors, setFilteredDoctors] = useState(DOCTORS);
+  const [activeFilterNotice, setActiveFilterNotice] = useState(null);
+
+  // Handlers - Every booking action routes directly to /appointments/book
+  const handleOpenBooking = (doctor = null) => {
+    if (doctor?.slug || doctor?.id) {
+      router.push(`/appointments/book?doctor=${doctor.slug || doctor.id}`);
+    } else {
+      router.push("/appointments/book");
+    }
+  };
+
+  const handleOpenProfile = (doctor) => {
+    if (doctor?.slug || doctor?.id) {
+      router.push(`/doctors/${doctor.slug || doctor.id}`);
+    } else {
+      setSelectedDoctorForProfile(doctor);
+      setProfileModalOpen(true);
+    }
+  };
+
+  const handleOpenPortal = () => {
+    setPortalModalOpen(true);
+  };
+
+  const handleOpenSpecialty = (specialty) => {
+    setSelectedSpecialtyForModal(specialty);
+    setSpecialtyModalOpen(true);
+  };
+
+  const handleExploreAllSpecialties = () => {
+    setSelectedSpecialtyForModal(null);
+    setSpecialtyModalOpen(true);
+  };
+
+  const handleStandardFeatureClick = (feature) => {
+    setSelectedStandardFeature(feature);
+    setStandardModalOpen(true);
+  };
+
+  // Search logic across doctor name, specialty/department, and available biography text
+  const handleSearch = ({ specialty, location, date }) => {
+    let results = [...DOCTORS];
+
+    if (location && location !== "all") {
+      results = results.filter((doc) => doc.locationId === location);
+    }
+
+    if (specialty && specialty.trim()) {
+      const q = specialty.trim().toLowerCase();
+      results = results.filter((doc) => {
+        const inName = (doc.name || "").toLowerCase().includes(q);
+        const inDept = (doc.department || "").toLowerCase().includes(q);
+        const inTitle = (doc.title || "").toLowerCase().includes(q);
+        const fullBioStr = Array.isArray(doc.fullBio)
+          ? doc.fullBio.join(" ")
+          : (doc.fullBio || "");
+        const inBio =
+          (doc.shortBio || "").toLowerCase().includes(q) ||
+          fullBioStr.toLowerCase().includes(q);
+        const inFocus =
+          Array.isArray(doc.focusAreas) &&
+          doc.focusAreas.some((f) => (f || "").toLowerCase().includes(q));
+        return inName || inDept || inTitle || inBio || inFocus;
+      });
+    }
+
+    // Scroll to doctors section
+    const doctorsSectionEl = document.getElementById("doctors");
+    if (doctorsSectionEl) {
+      doctorsSectionEl.scrollIntoView({ behavior: "smooth" });
+    }
+
+    if (results.length > 0) {
+      setFilteredDoctors(results);
+      setActiveFilterNotice(
+        `Showing ${results.length} consultant${
+          results.length > 1 ? "s" : ""
+        } matching "${specialty || "All Specialties"}" at ${
+          location === "all" ? "All Centers" : location
+        }`
+      );
+    } else {
+      setFilteredDoctors([]);
+      setActiveFilterNotice(
+        `No medical consultants match "${specialty}". Try adjusting your keywords or browse all faculty consultants below:`
+      );
+    }
+  };
+
+  const handleResetFilter = () => {
+    setFilteredDoctors(DOCTORS);
+    setActiveFilterNotice(null);
+  };
+
+  const handleFilterBySpecialtyId = (specialtyId) => {
+    const results = DOCTORS.filter((d) => d.departmentId === specialtyId);
+    if (results.length > 0) {
+      setFilteredDoctors(results);
+      const specObj = SPECIALTIES.find((s) => s.id === specialtyId);
+      setActiveFilterNotice(`Showing consultants in ${specObj?.name || specialtyId}`);
+    } else {
+      setFilteredDoctors(DOCTORS);
+      setActiveFilterNotice(null);
+    }
+
+    const doctorsSectionEl = document.getElementById("doctors");
+    if (doctorsSectionEl) {
+      doctorsSectionEl.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
+  const scrollToDoctors = () => {
+    const doctorsSectionEl = document.getElementById("doctors");
+    if (doctorsSectionEl) {
+      doctorsSectionEl.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <div className="min-h-screen flex flex-col bg-[#eefdf6] dark:bg-[#091612] text-[#111e1a] dark:text-[#eef7f3] antialiased">
+      {/* 1. Top Utility Info Bar */}
+      <TopBar onOpenPortal={handleOpenPortal} />
+
+      {/* 2. Main Navigation Bar */}
+      <Navbar
+        onBookAppointment={() => handleOpenBooking()}
+        onFindDoctor={scrollToDoctors}
+        onOpenPortal={handleOpenPortal}
+      />
+
+      {/* Main Content Area */}
+      <main className="flex-1">
+        {/* 3. Hero Section */}
+        <HeroSection
+          onFindDoctor={scrollToDoctors}
+          onBookAppointment={() => handleOpenBooking()}
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.js
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+
+        {/* 4. Floating Appointment Search Bar */}
+        <AppointmentSearchPanel onSearch={handleSearch} />
+
+        {/* 5. Comprehensive Centers of Excellence */}
+        <SpecialtiesSection
+          onSelectSpecialty={handleOpenSpecialty}
+          onExploreAll={handleExploreAllSpecialties}
+        />
+
+        {/* 6. Senior Medical Consultants */}
+        <DoctorsSection
+          filteredDoctors={filteredDoctors}
+          activeFilterNotice={activeFilterNotice}
+          onResetFilter={handleResetFilter}
+          onViewProfile={handleOpenProfile}
+          onBookConsult={(doc) => handleOpenBooking(doc)}
+          onViewAllPhysicians={scrollToDoctors}
+        />
+
+        {/* 7. The VELORA Standard — Patient Sanctuary */}
+        <VeloraStandardSection
+          onFeatureClick={handleStandardFeatureClick}
+        />
+
+        {/* 8. Large Appointment CTA Panel */}
+        <AppointmentCTASection
+          onBookAppointment={() => handleOpenBooking()}
+        />
       </main>
+
+      {/* 9. Comprehensive Multi-column Footer */}
+      <Footer
+        onSelectSpecialty={handleOpenSpecialty}
+      />
+
+      {/* Interactive Modals */}
+      <DoctorProfileModal
+        isOpen={profileModalOpen}
+        onClose={() => setProfileModalOpen(false)}
+        doctor={selectedDoctorForProfile}
+        onBookConsult={(doc) => handleOpenBooking(doc)}
+      />
+
+      <PatientPortalModal
+        isOpen={portalModalOpen}
+        onClose={() => setPortalModalOpen(false)}
+      />
+
+      <SpecialtyDetailModal
+        isOpen={specialtyModalOpen}
+        onClose={() => setSpecialtyModalOpen(false)}
+        specialty={selectedSpecialtyForModal}
+        onSelectSpecialtyDoctor={handleFilterBySpecialtyId}
+      />
+
+      <StandardDetailModal
+        isOpen={standardModalOpen}
+        onClose={() => setStandardModalOpen(false)}
+        feature={selectedStandardFeature}
+        onBookAppointment={() => handleOpenBooking()}
+      />
     </div>
   );
 }
