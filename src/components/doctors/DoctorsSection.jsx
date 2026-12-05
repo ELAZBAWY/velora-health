@@ -87,7 +87,7 @@ export default function DoctorsSection({
 
             <button
               onClick={onViewAllPhysicians}
-              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#155d53] dark:text-[#52c2ae] hover:text-[#104840] dark:hover:text-[#6ee7d2] transition-colors group shrink-0 self-start md:self-end pb-1 cursor-pointer velora-btn-tactile"
+              className=" hidden items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#155d53] dark:text-[#52c2ae] hover:text-[#104840] dark:hover:text-[#6ee7d2] transition-colors group shrink-0 self-start md:self-end pb-1 cursor-pointer velora-btn-tactile"
             >
               <span>
                 {isAr

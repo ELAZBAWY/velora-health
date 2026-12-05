@@ -109,7 +109,7 @@ export default function Navbar({ onBookAppointment, onFindDoctor, onOpenPortal }
             className="relative w-8 h-8 rounded-full overflow-hidden border border-[#b8d5c8] dark:border-[#2a4d42] hover:border-[#155d53] dark:hover:border-[#52c2ae] transition-colors shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#155d53] cursor-pointer velora-btn-tactile"
           >
             <Image
-              src="/images/user-avatar.jpg"
+              src="/images/user-avatar.png"
               alt="Patient account"
               fill
               className="object-cover"

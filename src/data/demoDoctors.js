@@ -57,8 +57,10 @@ export function buildDemoDoctor({
     fullBioAr: [shortBioAr],
     quote,
     quoteAr,
-    philosophyHeadline: "Evidence-Based Clinical Excellence & Patient-Centered Care",
-    philosophyHeadlineAr: "تميز سريري قائم على الأدلة ورعاية متمحورة حول المريض",
+    philosophyHeadline:
+      "Evidence-Based Clinical Excellence & Patient-Centered Care",
+    philosophyHeadlineAr:
+      "تميز سريري قائم على الأدلة ورعاية متمحورة حول المريض",
     rating,
     reviewsCount,
     yearsActive,
@@ -77,9 +79,14 @@ export function buildDemoDoctor({
         ? "قطعة 77، شارع التسعين الشمالي، التجمع الخامس، القاهرة الجديدة"
         : "برج كابيتال بروميناد الطبي، الشيخ زايد",
     phone: locationId === "new-cairo" ? "+20 2 2480 1982" : "+20 2 3850 4000",
-    generalPhone: locationId === "new-cairo" ? "+20 2 2480 1982" : "+20 2 3850 4000",
+    generalPhone:
+      locationId === "new-cairo" ? "+20 2 2480 1982" : "+20 2 3850 4000",
     image,
-    badges: ["Senior Consultant", "JCI Accredited Center", "Same-Day Diagnostics"],
+    badges: [
+      "Senior Consultant",
+      "JCI Accredited Center",
+      "Same-Day Diagnostics",
+    ],
     badgesAr: ["استشاري أول", "مركز معتمد دولياً (JCI)", "تشخيص فوري"],
     facultyBadge: "SENIOR FACULTY & CONSULTANT",
     facultyBadgeAr: "عضو هيئة التدريس واستشاري أول",
@@ -91,7 +98,8 @@ export function buildDemoDoctor({
     nextAvailableAr,
     nextSlotTimestamp: nextAvailable,
     nextSlotTimestampAr: nextAvailableAr,
-    urgentNotice: "Dedicated clinical triage & priority appointments available.",
+    urgentNotice:
+      "Dedicated clinical triage & priority appointments available.",
     urgentNoticeAr: "تتوفر مواعيد عاجلة وفرز سريري متخصص.",
     locationSchedule,
     locationScheduleAr,
@@ -130,7 +138,8 @@ export function buildDemoDoctor({
     hospitalityFeatures: [
       {
         title: "Private Consultation Suite",
-        description: "Calm, sound-insulated clinical suite designed for unhurried consultations.",
+        description:
+          "Calm, sound-insulated clinical suite designed for unhurried consultations.",
       },
     ],
     hospitalityFeaturesAr: [
@@ -143,14 +152,16 @@ export function buildDemoDoctor({
       {
         name: "Verified Patient",
         procedure: department,
-        content: "Attentive, thorough, and reassuring clinical care from start to finish.",
+        content:
+          "Attentive, thorough, and reassuring clinical care from start to finish.",
       },
     ],
     verifiedReviewsAr: [
       {
         name: "مريض موثق",
         procedure: departmentAr,
-        content: "رعاية طبية دقيقة ومطمئنة واهتمام بالتفاصيل من البداية للنهاية.",
+        content:
+          "رعاية طبية دقيقة ومطمئنة واهتمام بالتفاصيل من البداية للنهاية.",
       },
     ],
   };
@@ -159,7 +170,8 @@ export function buildDemoDoctor({
 export const DEMO_DOCTORS = [
   buildDemoDoctor({
     id: "hala-mahmoud",
-    image: "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=800&q=80",
+    image:
+      "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=800&q=80",
     name: "Dr. Hala Mahmoud",
     nameAr: "د. هالة محمود",
     title: "Consultant Dermatologist & Laser Therapeutics Specialist",
@@ -167,13 +179,16 @@ export const DEMO_DOCTORS = [
     department: "Dermatology & Laser",
     departmentAr: "الأمراض الجلدية والليزر",
     departmentId: "dermatology",
-    credentials: "MD Dermatology (Ain Shams Univ.), European Board of Dermatology",
-    credentialsAr: "دكتوراه الأمراض الجلدية (جامعة عين شمس)، البورد الأوروبي للأمراض الجلدية",
+    credentials:
+      "MD Dermatology (Ain Shams Univ.), European Board of Dermatology",
+    credentialsAr:
+      "دكتوراه الأمراض الجلدية (جامعة عين شمس)، البورد الأوروبي للأمراض الجلدية",
     shortBio:
       "Specializes in clinical dermatology, pigmentary disorders, acne scar revision, and non-invasive laser rejuvenation.",
     shortBioAr:
       "تتخصص د. هالة في الأمراض الجلدية السريرية، واضطرابات التصبغ، وعلاج آثار حب الشباب، وتجديد البشرة بالليزر غير الجراحي.",
-    quote: "Healthy skin reflects balanced clinical care and thoughtful prevention.",
+    quote:
+      "Healthy skin reflects balanced clinical care and thoughtful prevention.",
     quoteAr: "صحة البشرة تبدأ بتشخيص دقيق وعناية وقائية متوازنة.",
     location: "New Cairo Flagship Center · Dermatology Wing, 3rd Fl.",
     locationAr: "المركز الرئيسي بالقاهرة الجديدة · جناح الجلدية، الطابق الثالث",
@@ -202,7 +217,8 @@ export const DEMO_DOCTORS = [
   }),
   buildDemoDoctor({
     id: "omar-fathy",
-    image: "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=800&q=80",
+    image:
+      "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=800&q=80",
     name: "Dr. Omar Fathy",
     nameAr: "د. عمر فتحي",
     title: "Consultant Prosthodontist & Implantology Specialist",
@@ -211,7 +227,8 @@ export const DEMO_DOCTORS = [
     departmentAr: "طب وجراحة الأسنان",
     departmentId: "dentistry",
     credentials: "PhD Prosthodontics (Cairo Univ.), Fellow of ITI Implantology",
-    credentialsAr: "دكتوراه الاستعاضة السنية (جامعة القاهرة)، زميل المعهد الدولي لزراعة الأسنان",
+    credentialsAr:
+      "دكتوراه الاستعاضة السنية (جامعة القاهرة)، زميل المعهد الدولي لزراعة الأسنان",
     shortBio:
       "Focuses on digital smile design, guided dental implants, and minimally invasive ceramic restorations.",
     shortBioAr:
@@ -245,7 +262,8 @@ export const DEMO_DOCTORS = [
   }),
   buildDemoDoctor({
     id: "youssef-kamal",
-    image: "https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=800&q=80",
+    image:
+      "https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=800&q=80",
     name: "Dr. Youssef Kamal",
     nameAr: "د. يوسف كمال",
     title: "Consultant Cardiologist & Echocardiography Specialist",
@@ -253,13 +271,16 @@ export const DEMO_DOCTORS = [
     department: "Cardiology & Vascular",
     departmentAr: "أمراض القلب والأوعية الدموية",
     departmentId: "cardiology",
-    credentials: "MD Cardiology (Cairo Univ.), European Society of Cardiology (FESC)",
-    credentialsAr: "دكتوراه أمراض القلب (جامعة القاهرة)، زميل الجمعية الأوروبية للقلب",
+    credentials:
+      "MD Cardiology (Cairo Univ.), European Society of Cardiology (FESC)",
+    credentialsAr:
+      "دكتوراه أمراض القلب (جامعة القاهرة)، زميل الجمعية الأوروبية للقلب",
     shortBio:
       "Specializes in preventive cardiology, hypertension management, 3D echocardiography, and arrhythmia screening.",
     shortBioAr:
       "يتخصص د. يوسف في طب القلب الوقائي، وعلاج ارتفاع ضغط الدم، والموجات الصوتية للقلب، واضطرابات النبض.",
-    quote: "Early cardiovascular screening is the strongest investment in longevity.",
+    quote:
+      "Early cardiovascular screening is the strongest investment in longevity.",
     quoteAr: "الفحص المبكر للقلب هو الاستثمار الأقوى في صحة طويلة الأمد.",
     location: "New Cairo Flagship Center · Heart & Vascular Wing, 4th Fl.",
     locationAr: "المركز الرئيسي بالقاهرة الجديدة · جناح القلب، الطابق الرابع",
@@ -288,7 +309,8 @@ export const DEMO_DOCTORS = [
   }),
   buildDemoDoctor({
     id: "menna-ashraf",
-    image: "https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=800&q=80",
+    image:
+      "https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=800&q=80",
     name: "Dr. Menna Ashraf",
     nameAr: "د. منة أشرف",
     title: "Consultant Pediatrician & Adolescent Health Specialist",
@@ -297,7 +319,8 @@ export const DEMO_DOCTORS = [
     departmentAr: "طب الأطفال وحديثي الولادة",
     departmentId: "pediatrics",
     credentials: "MD Pediatrics (Ain Shams Univ.), MRCPCH (UK)",
-    credentialsAr: "دكتوراه طب الأطفال (جامعة عين شمس)، عضوية الكلية الملكية البريطانية",
+    credentialsAr:
+      "دكتوراه طب الأطفال (جامعة عين شمس)، عضوية الكلية الملكية البريطانية",
     shortBio:
       "Dedicated to pediatric preventive care, childhood nutrition, respiratory allergies, and developmental follow-up.",
     shortBioAr:
@@ -331,7 +354,8 @@ export const DEMO_DOCTORS = [
   }),
   buildDemoDoctor({
     id: "karim-samir",
-    image: "https://images.unsplash.com/photo-1537368910025-700350fe46c7?auto=format&fit=crop&w=800&q=80",
+    image:
+      "https://images.unsplash.com/photo-1537368910025-700350fe46c7?auto=format&fit=crop&w=800&q=80",
     name: "Dr. Karim Samir",
     nameAr: "د. كريم سمير",
     title: "Consultant Plastic & Reconstructive Surgeon",
@@ -340,7 +364,8 @@ export const DEMO_DOCTORS = [
     departmentAr: "جراحة التجميل والترميم",
     departmentId: "plastic-surgery",
     credentials: "MD Plastic Surgery (Cairo Univ.), Fellow of EBOPRAS",
-    credentialsAr: "دكتوراه جراحة التجميل (جامعة القاهرة)، زميل البورد الأوروبي لجراحة التجميل",
+    credentialsAr:
+      "دكتوراه جراحة التجميل (جامعة القاهرة)، زميل البورد الأوروبي لجراحة التجميل",
     shortBio:
       "Specializes in facial harmonization, body contouring, and reconstructive microsurgery with natural-looking results.",
     shortBioAr:
@@ -374,7 +399,8 @@ export const DEMO_DOCTORS = [
   }),
   buildDemoDoctor({
     id: "ahmed-galal",
-    image: "https://images.unsplash.com/photo-1625134673337-519d4d10b313?auto=format&fit=crop&w=800&q=80",
+    image:
+      "https://images.unsplash.com/photo-1758691463384-771db2f192b3?q=80&w=1332&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
     name: "Dr. Ahmed Galal",
     nameAr: "د. أحمد جلال",
     title: "Consultant Orthopedic & Sports Injury Surgeon",
@@ -383,7 +409,8 @@ export const DEMO_DOCTORS = [
     departmentAr: "جراحة العظام",
     departmentId: "orthopedics",
     credentials: "MD Orthopedics (Cairo Univ.), AO Trauma International Fellow",
-    credentialsAr: "دكتوراه جراحة العظام (جامعة القاهرة)، زميل مؤسسة AO الدولية",
+    credentialsAr:
+      "دكتوراه جراحة العظام (جامعة القاهرة)، زميل مؤسسة AO الدولية",
     shortBio:
       "Focuses on arthroscopic knee and shoulder surgery, sports injuries, and joint preservation therapies.",
     shortBioAr:
@@ -417,7 +444,8 @@ export const DEMO_DOCTORS = [
   }),
   buildDemoDoctor({
     id: "reem-nabil",
-    image: "https://images.unsplash.com/photo-1638202993928-7267aad84c31?auto=format&fit=crop&w=800&q=80",
+    image:
+      "https://images.unsplash.com/photo-1659989693409-5adc97274bed?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
     name: "Dr. Reem Nabil",
     nameAr: "د. ريم نبيل",
     title: "Consultant Ophthalmologist & Refractive Surgeon",
@@ -425,8 +453,10 @@ export const DEMO_DOCTORS = [
     department: "Ophthalmology",
     departmentAr: "طب وجراحة العيون",
     departmentId: "ophthalmology",
-    credentials: "MD Ophthalmology (Alexandria Univ.), Fellow of ICO (Cambridge)",
-    credentialsAr: "دكتوراه طب وجراحة العيون (جامعة الإسكندرية)، زميل المجلس الدولي للعيون",
+    credentials:
+      "MD Ophthalmology (Alexandria Univ.), Fellow of ICO (Cambridge)",
+    credentialsAr:
+      "دكتوراه طب وجراحة العيون (جامعة الإسكندرية)، زميل المجلس الدولي للعيون",
     shortBio:
       "Specializes in LASIK & SMILE vision correction, cataract microsurgery, and retinal screening.",
     shortBioAr:
@@ -460,7 +490,8 @@ export const DEMO_DOCTORS = [
   }),
   buildDemoDoctor({
     id: "dina-sherif",
-    image: "https://images.unsplash.com/photo-1527613426441-4da17471b66d?auto=format&fit=crop&w=800&q=80",
+    image:
+      "https://images.unsplash.com/photo-1527613426441-4da17471b66d?auto=format&fit=crop&w=800&q=80",
     name: "Dr. Dina Sherif",
     nameAr: "د. دينا شريف",
     title: "Consultant Obstetrician & Gynecologist",
@@ -469,15 +500,18 @@ export const DEMO_DOCTORS = [
     departmentAr: "النساء والتوليد",
     departmentId: "obgyn",
     credentials: "MD Obstetrics & Gynecology (Cairo Univ.), MRCOG (UK)",
-    credentialsAr: "دكتوراه النساء والتوليد (جامعة القاهرة)، عضوية الكلية الملكية البريطانية",
+    credentialsAr:
+      "دكتوراه النساء والتوليد (جامعة القاهرة)، عضوية الكلية الملكية البريطانية",
     shortBio:
       "Provides comprehensive prenatal care, high-risk pregnancy management, and minimally invasive gynecologic care.",
     shortBioAr:
       "تقدم د. دينا رعاية متكاملة للحمل، ومتابعة حالات الحمل الحرج، وجراحات النساء طفيفة التوغل.",
-    quote: "Every woman deserves compassionate, evidence-led care at every stage.",
+    quote:
+      "Every woman deserves compassionate, evidence-led care at every stage.",
     quoteAr: "تستحق كل امرأة رعاية رحيمة وعلمية في جميع مراحل حياتها.",
     location: "New Cairo Flagship Center · Women's Health Wing, 2nd Fl.",
-    locationAr: "المركز الرئيسي بالقاهرة الجديدة · جناح صحة المرأة، الطابق الثاني",
+    locationAr:
+      "المركز الرئيسي بالقاهرة الجديدة · جناح صحة المرأة، الطابق الثاني",
     locationId: "new-cairo",
     suite: "Suite 210",
     suiteAr: "جناح 210",
@@ -503,7 +537,8 @@ export const DEMO_DOCTORS = [
   }),
   buildDemoDoctor({
     id: "mostafa-adel",
-    image: "https://images.unsplash.com/photo-1582750433449-648ed127bb54?auto=format&fit=crop&w=800&q=80",
+    image:
+      "https://images.unsplash.com/photo-1582750433449-648ed127bb54?auto=format&fit=crop&w=800&q=80",
     name: "Dr. Mostafa Adel",
     nameAr: "د. مصطفى عادل",
     title: "Consultant ENT & Sinus Microsurgery Specialist",
@@ -511,8 +546,10 @@ export const DEMO_DOCTORS = [
     department: "ENT",
     departmentAr: "الأنف والأذن والحنجرة",
     departmentId: "ent",
-    credentials: "MD Otorhinolaryngology (Ain Shams Univ.), European Board of ORL-HNS",
-    credentialsAr: "دكتوراه الأنف والأذن والحنجرة (جامعة عين شمس)، البورد الأوروبي",
+    credentials:
+      "MD Otorhinolaryngology (Ain Shams Univ.), European Board of ORL-HNS",
+    credentialsAr:
+      "دكتوراه الأنف والأذن والحنجرة (جامعة عين شمس)، البورد الأوروبي",
     shortBio:
       "Specializes in endoscopic sinus surgery, pediatric ENT, sleep apnea, and hearing balance disorders.",
     shortBioAr:
@@ -546,7 +583,8 @@ export const DEMO_DOCTORS = [
   }),
   buildDemoDoctor({
     id: "amr-hossam",
-    image: "https://images.unsplash.com/photo-1622902046580-2b47f47f5471?auto=format&fit=crop&w=800&q=80",
+    image:
+      "https://images.unsplash.com/photo-1622902046580-2b47f47f5471?auto=format&fit=crop&w=800&q=80",
     name: "Dr. Amr Hossam",
     nameAr: "د. عمرو حسام",
     title: "Consultant Internal Medicine & Endocrinology Specialist",
@@ -555,12 +593,14 @@ export const DEMO_DOCTORS = [
     departmentAr: "الباطنة العامة",
     departmentId: "internal-medicine",
     credentials: "MD Internal Medicine (Cairo Univ.), MRCP (UK)",
-    credentialsAr: "دكتوراه الباطنة العامة (جامعة القاهرة)، عضوية الكلية الملكية البريطانية للأطباء",
+    credentialsAr:
+      "دكتوراه الباطنة العامة (جامعة القاهرة)، عضوية الكلية الملكية البريطانية للأطباء",
     shortBio:
       "Focuses on diabetes management, thyroid disorders, metabolic health, and comprehensive executive checkups.",
     shortBioAr:
       "يتخصص د. عمرو في علاج السكري، واضطرابات الغدة الدرقية، وصحة التمثيل الغذائي، والفحوصات الشاملة.",
-    quote: "Holistic internal medicine connects every system into one clear plan.",
+    quote:
+      "Holistic internal medicine connects every system into one clear plan.",
     quoteAr: "الطب الباطني الشامل يربط أجهزة الجسم في خطة علاجية واضحة.",
     location: "New Cairo Flagship Center · Internal Medicine Wing, 4th Fl.",
     locationAr: "المركز الرئيسي بالقاهرة الجديدة · جناح الباطنة، الطابق الرابع",
