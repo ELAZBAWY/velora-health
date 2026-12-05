@@ -1,23 +1,26 @@
-
-
-
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap");
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap');
 
 html[lang="ar"],
 html[lang="ar"] body {
-  font-family: 'IBM Plex Sans Arabic', sans-serif;
+  font-family: "IBM Plex Sans Arabic", sans-serif;
 }
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-dm-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-inter: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-heading: var(--font-dm-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-sans:
+    var(--font-dm-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    sans-serif;
+  --font-inter:
+    var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    sans-serif;
+  --font-heading:
+    var(--font-dm-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    sans-serif;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -162,7 +165,6 @@ html[lang="ar"] body {
   margin-left: auto;
 }
 
-
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -241,7 +243,8 @@ html[lang="ar"] body {
 }
 
 @keyframes veloraPulseSubtle {
-  0%, 100% {
+  0%,
+  100% {
     opacity: 1;
   }
   50% {
@@ -307,15 +310,18 @@ html[lang="ar"] body {
 
 /* Motion Utility Classes */
 .velora-animate-fade-up {
-  animation: veloraFadeUp var(--motion-duration-reveal) var(--motion-ease-out) both;
+  animation: veloraFadeUp var(--motion-duration-reveal) var(--motion-ease-out)
+    both;
 }
 
 .velora-animate-fade-in {
-  animation: veloraFadeIn var(--motion-duration-card) var(--motion-ease-smooth) both;
+  animation: veloraFadeIn var(--motion-duration-card) var(--motion-ease-smooth)
+    both;
 }
 
 .velora-animate-scale-in {
-  animation: veloraScaleIn var(--motion-duration-card) var(--motion-ease-spring) both;
+  animation: veloraScaleIn var(--motion-duration-card) var(--motion-ease-spring)
+    both;
 }
 
 .velora-animate-drawer {
@@ -327,22 +333,26 @@ html[lang="ar"] body {
 }
 
 .wizard-forward-enter {
-  animation: wizardForwardEnter var(--motion-duration-page) var(--motion-ease-out) forwards;
+  animation: wizardForwardEnter var(--motion-duration-page)
+    var(--motion-ease-out) forwards;
   will-change: transform, opacity;
 }
 
 .wizard-backward-enter {
-  animation: wizardBackwardEnter var(--motion-duration-page) var(--motion-ease-out) forwards;
+  animation: wizardBackwardEnter var(--motion-duration-page)
+    var(--motion-ease-out) forwards;
   will-change: transform, opacity;
 }
 
 [dir="rtl"] .wizard-forward-enter {
-  animation: wizardForwardEnterRtl var(--motion-duration-page) var(--motion-ease-out) forwards;
+  animation: wizardForwardEnterRtl var(--motion-duration-page)
+    var(--motion-ease-out) forwards;
   will-change: transform, opacity;
 }
 
 [dir="rtl"] .wizard-backward-enter {
-  animation: wizardBackwardEnterRtl var(--motion-duration-page) var(--motion-ease-out) forwards;
+  animation: wizardBackwardEnterRtl var(--motion-duration-page)
+    var(--motion-ease-out) forwards;
   will-change: transform, opacity;
 }
 
@@ -355,8 +365,9 @@ html[lang="ar"] body {
 .velora-reveal-init {
   opacity: 0;
   transform: translateY(14px);
-  transition: opacity var(--motion-duration-reveal) var(--motion-ease-out),
-              transform var(--motion-duration-reveal) var(--motion-ease-out);
+  transition:
+    opacity var(--motion-duration-reveal) var(--motion-ease-out),
+    transform var(--motion-duration-reveal) var(--motion-ease-out);
   will-change: transform, opacity;
 }
 
@@ -368,9 +379,10 @@ html[lang="ar"] body {
 /* Touch-Safe Interactive Physics */
 @media (hover: hover) and (pointer: fine) {
   .velora-card-lift {
-    transition: transform var(--motion-duration-card) var(--motion-ease-out),
-                box-shadow var(--motion-duration-card) var(--motion-ease-out),
-                border-color var(--motion-duration-card) var(--motion-ease-out);
+    transition:
+      transform var(--motion-duration-card) var(--motion-ease-out),
+      box-shadow var(--motion-duration-card) var(--motion-ease-out),
+      border-color var(--motion-duration-card) var(--motion-ease-out);
   }
   .velora-card-lift:hover {
     transform: translateY(-3px);
@@ -378,10 +390,11 @@ html[lang="ar"] body {
 }
 
 .velora-btn-tactile {
-  transition: transform var(--motion-duration-micro) var(--motion-ease-spring),
-              background-color var(--motion-duration-button) ease,
-              border-color var(--motion-duration-button) ease,
-              box-shadow var(--motion-duration-button) ease;
+  transition:
+    transform var(--motion-duration-micro) var(--motion-ease-spring),
+    background-color var(--motion-duration-button) ease,
+    border-color var(--motion-duration-button) ease,
+    box-shadow var(--motion-duration-button) ease;
 }
 
 .velora-btn-tactile:active {
@@ -420,7 +433,3 @@ html[lang="ar"] body {
     will-change: auto !important;
   }
 }
-
-
-
-

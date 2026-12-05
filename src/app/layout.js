@@ -1,6 +1,7 @@
 import { DM_Sans, Inter } from "next/font/google";
 import "./globals.css";
 import { AppProvider } from "@/context/AppContext";
+import WhatsAppButton from "@/components/common/WhatsAppButton";
 
 const dmSans = DM_Sans({
   variable: "--font-dm-sans",
@@ -65,7 +66,10 @@ export default function RootLayout({ children }) {
         />
       </head>
       <body className="min-h-full flex flex-col font-sans bg-[#eefdf6] dark:bg-[#091612] text-[#111e1a] dark:text-[#eef7f3] selection:bg-[#c9e6d9] selection:text-[#004f45] transition-colors duration-150">
-        <AppProvider>{children}</AppProvider>
+        <AppProvider>
+          {children}
+          <WhatsAppButton />
+        </AppProvider>
       </body>
     </html>
   );

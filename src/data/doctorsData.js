@@ -9,6 +9,8 @@
  * 5. Plastic & Reconstructive Surgery — طبيب جراحة وتجميل (Dr. Layla Mostafa)
  */
 
+import { DEMO_DOCTORS } from "./demoDoctors";
+
 export const DOCTOR_NOUR_DATA = {
   id: "nour-el-din-hassan",
   slug: "nour-el-din-hassan",
@@ -2128,7 +2130,8 @@ export const ALL_DOCTORS = [
   DOCTOR_MARIAM_DATA,
   DOCTOR_TAREK_DATA,
   DOCTOR_SARAH_DATA,
-  DOCTOR_LAYLA_DATA
+  DOCTOR_LAYLA_DATA,
+  ...DEMO_DOCTORS
 ];
 
 /**

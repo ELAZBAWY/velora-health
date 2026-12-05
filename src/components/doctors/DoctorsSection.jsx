@@ -1,11 +1,25 @@
 "use client";
 
-import React from "react";
+import React, { useState, useMemo } from "react";
 import { Award, ArrowRight, CheckCircle2 } from "lucide-react";
 import DoctorCard from "./DoctorCard";
 import { DOCTORS } from "@/data/veloraData";
 import { useApp } from "@/context/AppContext";
 import MotionReveal from "@/components/common/MotionReveal";
+
+const SPECIALTY_FILTERS = [
+  { id: "all", en: "All Doctors", ar: "جميع الأطباء" },
+  { id: "dermatology", en: "Dermatology", ar: "الجلدية" },
+  { id: "dentistry", en: "Dentistry", ar: "الأسنان" },
+  { id: "cardiology", en: "Cardiology", ar: "القلب" },
+  { id: "pediatrics", en: "Pediatrics", ar: "الأطفال" },
+  { id: "plastic-surgery", en: "Cosmetic Surgery", ar: "جراحة التجميل" },
+  { id: "orthopedics", en: "Orthopedics", ar: "العظام" },
+  { id: "ophthalmology", en: "Ophthalmology", ar: "العيون" },
+  { id: "obgyn", en: "Obstetrics and Gynecology", ar: "النساء والتوليد" },
+  { id: "ent", en: "ENT", ar: "الأنف والأذن والحنجرة" },
+  { id: "internal-medicine", en: "Internal Medicine", ar: "الباطنة" },
+];
 
 export default function DoctorsSection({
   filteredDoctors,
@@ -16,7 +30,19 @@ export default function DoctorsSection({
   onResetFilter,
 }) {
   const { tr, isAr } = useApp();
-  const doctorsToDisplay = filteredDoctors || DOCTORS;
+  const [activeSpecialty, setActiveSpecialty] = useState("all");
+
+  const baseDoctors = filteredDoctors || DOCTORS;
+
+  const doctorsToDisplay = useMemo(() => {
+    if (activeSpecialty === "all") return baseDoctors;
+    return baseDoctors.filter((doc) => doc.departmentId === activeSpecialty);
+  }, [baseDoctors, activeSpecialty]);
+
+  const handleResetAll = () => {
+    setActiveSpecialty("all");
+    if (onResetFilter) onResetFilter();
+  };
 
   return (
     <section id="doctors" className="pt-4 pb-16 lg:pb-24">
@@ -47,6 +73,32 @@ export default function DoctorsSection({
           </div>
         </MotionReveal>
 
+        {/* Specialty Filter Bar */}
+        <div
+          role="tablist"
+          aria-label={isAr ? "تصفية الأطباء حسب التخصص" : "Filter doctors by specialty"}
+          className="flex items-center gap-2 overflow-x-auto pb-2 mb-8 -mx-4 px-4 sm:mx-0 sm:px-0 sm:flex-wrap no-scrollbar"
+        >
+          {SPECIALTY_FILTERS.map((spec) => {
+            const isActive = activeSpecialty === spec.id;
+            return (
+              <button
+                key={spec.id}
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => setActiveSpecialty(spec.id)}
+                className={`shrink-0 px-3.5 py-2 rounded-full text-xs sm:text-[13px] font-semibold border transition-all duration-150 cursor-pointer velora-btn-tactile ${
+                  isActive
+                    ? "bg-[#155d53] dark:bg-[#1b6b5f] text-white border-[#155d53] dark:border-[#1b6b5f] shadow-xs"
+                    : "bg-white dark:bg-[#0f221c] text-[#3f4946] dark:text-[#a6c1b7] border-[#d8ebe1] dark:border-[#1e3c33] hover:border-[#155d53] dark:hover:border-[#52c2ae] hover:text-[#155d53] dark:hover:text-[#52c2ae]"
+                }`}
+              >
+                {isAr ? spec.ar : spec.en}
+              </button>
+            );
+          })}
+        </div>
+
         {/* Active Filter Notice if search was used */}
         {activeFilterNotice && (
           <div className="mb-6 p-3 bg-white dark:bg-[#0f221c] rounded-xl border border-[#cce4d8] dark:border-[#1e3c33] flex items-center justify-between text-xs sm:text-sm text-[#155d53] dark:text-[#52c2ae]">
@@ -55,7 +107,7 @@ export default function DoctorsSection({
               <span>{activeFilterNotice}</span>
             </div>
             <button
-              onClick={onResetFilter}
+              onClick={handleResetAll}
               className="text-xs underline hover:text-[#104840] dark:hover:text-[#6ee7d2] font-medium cursor-pointer"
             >
               {tr.search.clearFilter}
@@ -76,7 +128,7 @@ export default function DoctorsSection({
               {tr.search.resetSearch}
             </p>
             <button
-              onClick={onResetFilter}
+              onClick={handleResetAll}
               className="px-5 py-2.5 rounded-xl bg-[#155d53] hover:bg-[#104840] dark:bg-[#1b6b5f] dark:hover:bg-[#14544a] text-white text-xs font-bold transition-all shadow-xs cursor-pointer"
             >
               {tr.search.clearFilter}
