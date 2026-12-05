@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useMemo } from "react";
-import { Award, ArrowRight, CheckCircle2 } from "lucide-react";
+import { Award, ArrowRight, CheckCircle2, ChevronLeft, ChevronRight } from "lucide-react";
 import DoctorCard from "./DoctorCard";
 import { DOCTORS } from "@/data/veloraData";
 import { useApp } from "@/context/AppContext";
@@ -21,6 +21,8 @@ const SPECIALTY_FILTERS = [
   { id: "internal-medicine", en: "Internal Medicine", ar: "الباطنة" },
 ];
 
+const ITEMS_PER_PAGE = 3;
+
 export default function DoctorsSection({
   filteredDoctors,
   onViewProfile,
@@ -31,6 +33,7 @@ export default function DoctorsSection({
 }) {
   const { tr, isAr } = useApp();
   const [activeSpecialty, setActiveSpecialty] = useState("all");
+  const [currentPage, setCurrentPage] = useState(0);
 
   const baseDoctors = filteredDoctors || DOCTORS;
 
@@ -39,9 +42,28 @@ export default function DoctorsSection({
     return baseDoctors.filter((doc) => doc.departmentId === activeSpecialty);
   }, [baseDoctors, activeSpecialty]);
 
+  const totalPages = Math.max(1, Math.ceil(doctorsToDisplay.length / ITEMS_PER_PAGE));
+  const safePage = Math.min(currentPage, totalPages - 1);
+  const startIndex = safePage * ITEMS_PER_PAGE;
+  const visibleDoctors = doctorsToDisplay.slice(startIndex, startIndex + ITEMS_PER_PAGE);
+
+  const handleSpecialtyChange = (specId) => {
+    setActiveSpecialty(specId);
+    setCurrentPage(0);
+  };
+
   const handleResetAll = () => {
     setActiveSpecialty("all");
+    setCurrentPage(0);
     if (onResetFilter) onResetFilter();
+  };
+
+  const handlePrev = () => {
+    setCurrentPage((prev) => Math.max(0, Math.min(prev, totalPages - 1) - 1));
+  };
+
+  const handleNext = () => {
+    setCurrentPage((prev) => Math.min(totalPages - 1, Math.min(prev, totalPages - 1) + 1));
   };
 
   return (
@@ -67,8 +89,14 @@ export default function DoctorsSection({
               onClick={onViewAllPhysicians}
               className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#155d53] dark:text-[#52c2ae] hover:text-[#104840] dark:hover:text-[#6ee7d2] transition-colors group shrink-0 self-start md:self-end pb-1 cursor-pointer velora-btn-tactile"
             >
-              <span>{isAr ? "عرض كافة الاستشاريين المعتمدين" : "View all certified physicians"}</span>
-              <ArrowRight className={`w-4 h-4 transition-transform group-hover:translate-x-1 ${isAr ? "rotate-180 group-hover:-translate-x-1" : ""}`} />
+              <span>
+                {isAr
+                  ? "عرض كافة الاستشاريين المعتمدين"
+                  : "View all certified physicians"}
+              </span>
+              <ArrowRight
+                className={`w-4 h-4 transition-transform group-hover:translate-x-1 ${isAr ? "rotate-180 group-hover:-translate-x-1" : ""}`}
+              />
             </button>
           </div>
         </MotionReveal>
@@ -76,7 +104,9 @@ export default function DoctorsSection({
         {/* Specialty Filter Bar */}
         <div
           role="tablist"
-          aria-label={isAr ? "تصفية الأطباء حسب التخصص" : "Filter doctors by specialty"}
+          aria-label={
+            isAr ? "تصفية الأطباء حسب التخصص" : "Filter doctors by specialty"
+          }
           className="flex items-center gap-2 overflow-x-auto pb-2 mb-8 -mx-4 px-4 sm:mx-0 sm:px-0 sm:flex-wrap no-scrollbar"
         >
           {SPECIALTY_FILTERS.map((spec) => {
@@ -86,7 +116,7 @@ export default function DoctorsSection({
                 key={spec.id}
                 role="tab"
                 aria-selected={isActive}
-                onClick={() => setActiveSpecialty(spec.id)}
+                onClick={() => handleSpecialtyChange(spec.id)}
                 className={`shrink-0 px-3.5 py-2 rounded-full text-xs sm:text-[13px] font-semibold border transition-all duration-150 cursor-pointer velora-btn-tactile ${
                   isActive
                     ? "bg-[#155d53] dark:bg-[#1b6b5f] text-white border-[#155d53] dark:border-[#1b6b5f] shadow-xs"
@@ -114,6 +144,52 @@ export default function DoctorsSection({
             </button>
           </div>
         )}
+        {/* Static Previous / Next Navigation Controls */}
+        {totalPages > 1 && (
+          <div className="my-8 flex items-center justify-between gap-4 border-t border-[#d8ebe1] dark:border-[#1e3c33] pt-5">
+            <p className="text-xs sm:text-sm font-medium text-[#5b6864] dark:text-[#8ea99e]">
+              {isAr
+                ? `عرض ${startIndex + 1}–${Math.min(startIndex + ITEMS_PER_PAGE, doctorsToDisplay.length)} من ${doctorsToDisplay.length} طبيب`
+                : `Showing ${startIndex + 1}–${Math.min(startIndex + ITEMS_PER_PAGE, doctorsToDisplay.length)} of ${doctorsToDisplay.length} doctors`}
+            </p>
+
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={handlePrev}
+                disabled={safePage === 0}
+                aria-label={isAr ? "السابق" : "Previous"}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[#d8ebe1] dark:border-[#1e3c33] bg-white dark:bg-[#0f221c] text-xs sm:text-sm font-semibold text-[#111e1a] dark:text-[#eef7f3] hover:border-[#155d53] dark:hover:border-[#52c2ae] hover:text-[#155d53] dark:hover:text-[#52c2ae] disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:border-[#d8ebe1] dark:disabled:hover:border-[#1e3c33] disabled:hover:text-[#111e1a] dark:disabled:hover:text-[#eef7f3] cursor-pointer"
+              >
+                {isAr ? (
+                  <ChevronRight className="w-4 h-4" />
+                ) : (
+                  <ChevronLeft className="w-4 h-4" />
+                )}
+                <span>{isAr ? "السابق" : "Previous"}</span>
+              </button>
+
+              <span className="px-2.5 text-xs sm:text-sm font-semibold text-[#155d53] dark:text-[#52c2ae] tabular-nums">
+                {safePage + 1} / {totalPages}
+              </span>
+
+              <button
+                type="button"
+                onClick={handleNext}
+                disabled={safePage >= totalPages - 1}
+                aria-label={isAr ? "التالي" : "Next"}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[#d8ebe1] dark:border-[#1e3c33] bg-white dark:bg-[#0f221c] text-xs sm:text-sm font-semibold text-[#111e1a] dark:text-[#eef7f3] hover:border-[#155d53] dark:hover:border-[#52c2ae] hover:text-[#155d53] dark:hover:text-[#52c2ae] disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:border-[#d8ebe1] dark:disabled:hover:border-[#1e3c33] disabled:hover:text-[#111e1a] dark:disabled:hover:text-[#eef7f3] cursor-pointer"
+              >
+                <span>{isAr ? "التالي" : "Next"}</span>
+                {isAr ? (
+                  <ChevronLeft className="w-4 h-4" />
+                ) : (
+                  <ChevronRight className="w-4 h-4" />
+                )}
+              </button>
+            </div>
+          </div>
+        )}
 
         {/* Doctor Cards Grid or Empty State */}
         {doctorsToDisplay.length === 0 ? (
@@ -135,17 +211,19 @@ export default function DoctorsSection({
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
-            {doctorsToDisplay.map((doc, idx) => (
-              <MotionReveal key={doc.id} delay={idx * 45} className="h-full">
-                <DoctorCard
-                  doctor={doc}
-                  onViewProfile={onViewProfile}
-                  onBookConsult={onBookConsult}
-                />
-              </MotionReveal>
-            ))}
-          </div>
+          <>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+              {visibleDoctors.map((doc) => (
+                <div key={doc.id} className="h-full">
+                  <DoctorCard
+                    doctor={doc}
+                    onViewProfile={onViewProfile}
+                    onBookConsult={onBookConsult}
+                  />
+                </div>
+              ))}
+            </div>
+          </>
         )}
       </div>
     </section>
