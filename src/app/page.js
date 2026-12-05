@@ -74,30 +74,34 @@ export default function HomePage() {
     setStandardModalOpen(true);
   };
 
-  // Search logic across doctor name, specialty/department, and available biography text
-  const handleSearch = ({ specialty, location, date }) => {
+  // Combined search logic across specialty, appointment date, clinic location, and consultation type
+  const handleSearch = ({ specialty, location, date, consultationType }) => {
     let results = [...DOCTORS];
+
+    if (specialty && specialty !== "all") {
+      results = results.filter((doc) => doc.departmentId === specialty);
+    }
 
     if (location && location !== "all") {
       results = results.filter((doc) => doc.locationId === location);
     }
 
-    if (specialty && specialty.trim()) {
-      const q = specialty.trim().toLowerCase();
+    if (date === "today") {
+      results = results.filter((doc) =>
+        (doc.nextAvailable || "").toLowerCase().includes("today")
+      );
+    } else if (date === "tomorrow") {
+      results = results.filter((doc) =>
+        (doc.nextAvailable || "").toLowerCase().includes("tomorrow")
+      );
+    }
+
+    if (consultationType && consultationType !== "all") {
       results = results.filter((doc) => {
-        const inName = (doc.name || "").toLowerCase().includes(q);
-        const inDept = (doc.department || "").toLowerCase().includes(q);
-        const inTitle = (doc.title || "").toLowerCase().includes(q);
-        const fullBioStr = Array.isArray(doc.fullBio)
-          ? doc.fullBio.join(" ")
-          : (doc.fullBio || "");
-        const inBio =
-          (doc.shortBio || "").toLowerCase().includes(q) ||
-          fullBioStr.toLowerCase().includes(q);
-        const inFocus =
-          Array.isArray(doc.focusAreas) &&
-          doc.focusAreas.some((f) => (f || "").toLowerCase().includes(q));
-        return inName || inDept || inTitle || inBio || inFocus;
+        if (Array.isArray(doc.consultationTypes)) {
+          return doc.consultationTypes.includes(consultationType);
+        }
+        return true;
       });
     }
 
@@ -107,19 +111,27 @@ export default function HomePage() {
       doctorsSectionEl.scrollIntoView({ behavior: "smooth" });
     }
 
+    const hasAnyFilter =
+      (specialty && specialty !== "all") ||
+      (location && location !== "all") ||
+      (date && date !== "all") ||
+      (consultationType && consultationType !== "all");
+
+    if (!hasAnyFilter) {
+      setFilteredDoctors(DOCTORS);
+      setActiveFilterNotice(null);
+      return;
+    }
+
     if (results.length > 0) {
       setFilteredDoctors(results);
       setActiveFilterNotice(
-        `Showing ${results.length} consultant${
-          results.length > 1 ? "s" : ""
-        } matching "${specialty || "All Specialties"}" at ${
-          location === "all" ? "All Centers" : location
-        }`
+        `Showing ${results.length} consultant${results.length > 1 ? "s" : ""} matching your selected filters`
       );
     } else {
       setFilteredDoctors([]);
       setActiveFilterNotice(
-        `No medical consultants match "${specialty}". Try adjusting your keywords or browse all faculty consultants below:`
+        "No medical consultants match your selected filters. Try adjusting your criteria or reset all filters."
       );
     }
   };
@@ -174,7 +186,7 @@ export default function HomePage() {
         />
 
         {/* 4. Floating Appointment Search Bar */}
-        <AppointmentSearchPanel onSearch={handleSearch} />
+        <AppointmentSearchPanel onSearch={handleSearch} onReset={handleResetFilter} />
 
         {/* 5. Comprehensive Centers of Excellence */}
         <SpecialtiesSection
