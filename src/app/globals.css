@@ -376,6 +376,96 @@ html[lang="ar"] body {
   transform: translateY(0) !important;
 }
 
+/* Enhanced Premium Scroll-Reveal Variants (About & Contact) */
+.velora-reveal-up,
+.velora-reveal-up-scale,
+.velora-reveal-scale,
+.velora-reveal-left,
+.velora-reveal-right,
+.velora-reveal-clip {
+  transition:
+    opacity 800ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 800ms cubic-bezier(0.22, 1, 0.36, 1),
+    clip-path 900ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.velora-reveal-up {
+  opacity: 0;
+  transform: translateY(44px);
+}
+
+.velora-reveal-up-scale {
+  opacity: 0;
+  transform: translateY(40px) scale(0.95);
+}
+
+.velora-reveal-scale {
+  opacity: 0;
+  transform: scale(0.94);
+}
+
+.velora-reveal-left {
+  opacity: 0;
+  transform: translateX(-44px);
+}
+
+.velora-reveal-right {
+  opacity: 0;
+  transform: translateX(44px);
+}
+
+.velora-reveal-clip {
+  opacity: 0;
+  clip-path: inset(0 0 14% 0 round 1rem);
+  transform: scale(1.04);
+}
+
+.velora-reveal-up.velora-revealed,
+.velora-reveal-up-scale.velora-revealed,
+.velora-reveal-scale.velora-revealed,
+.velora-reveal-left.velora-revealed,
+.velora-reveal-right.velora-revealed,
+.velora-reveal-clip.velora-revealed {
+  opacity: 1 !important;
+  transform: translate3d(0, 0, 0) scale(1) !important;
+  clip-path: inset(0 0 0% 0 round 1rem) !important;
+}
+
+@keyframes veloraSuccessEnter {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes veloraCheckPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.velora-success-enter {
+  animation: veloraSuccessEnter 550ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.velora-check-pop {
+  animation: veloraCheckPop 500ms cubic-bezier(0.22, 1, 0.36, 1) 100ms both;
+}
+
 /* Touch-Safe Interactive Physics */
 @media (hover: hover) and (pointer: fine) {
   .velora-card-lift {
@@ -423,12 +513,21 @@ html[lang="ar"] body {
   .velora-animate-drawer,
   .velora-pulse-subtle,
   .velora-reveal-init,
+  .velora-reveal-up,
+  .velora-reveal-up-scale,
+  .velora-reveal-scale,
+  .velora-reveal-left,
+  .velora-reveal-right,
+  .velora-reveal-clip,
   .velora-revealed,
+  .velora-success-enter,
+  .velora-check-pop,
   .velora-card-lift,
   .velora-btn-tactile {
     animation: none !important;
     transition: none !important;
     transform: none !important;
+    clip-path: none !important;
     opacity: 1 !important;
     will-change: auto !important;
   }

@@ -108,6 +108,150 @@ export const TRANSLATIONS = {
       secondaryBtn: "Browse All Consultants",
       directPhone: "Or call triage desk directly: 19820",
     },
+    about: {
+      eyebrow: "ABOUT VELORA HEALTH",
+      heroTitle: "Healthcare Built Around Clarity, Calm, and Trust.",
+      heroDesc:
+        "Across Cairo and Giza, VELORA Health brings together experienced multispecialty consultants and hospitality-grade clinical spaces—designed to make every medical visit feel unhurried, transparent, and deeply reassuring.",
+      heroPrimaryCta: "Explore Our Doctors",
+      heroSecondaryCta: "Book an Appointment",
+      heroTrustBadge: "Patient-First Clinical Sanctuary · Unhurried Consultations",
+      heroImgAlt: "VELORA Health doctor consulting attentively with a patient in a calm modern clinic",
+      storyEyebrow: "OUR STORY",
+      storyTitle: "Reimagining the Patient Journey",
+      storyP1:
+        "VELORA Health was founded with a straightforward conviction: seeking specialized medical care should never feel overwhelming, rushed, or fragmented. We set out to replace the cold, clinical anxiety of traditional healthcare facilities with spaces defined by natural light, calm hospitality, and clear communication.",
+      storyP2:
+        "From the moment you book an appointment online to your follow-up consultation, every step of our care pathway is structured around your comfort and clarity. By uniting key medical specialties under one roof in New Cairo and Sheikh Zayed, we ensure patients and families receive coordinated, attentive care without unnecessary friction.",
+      storyImgAlt: "Calm and welcoming VELORA Health clinic reception and lounge interior",
+      missionTitle: "Our Mission",
+      missionDesc:
+        "To simplify access to specialized healthcare across Egypt by connecting patients with trusted, board-certified physicians effortlessly—delivering attentive, evidence-based care in an environment that respects your time and peace of mind.",
+      visionTitle: "Our Vision",
+      visionDesc:
+        "To set a new regional standard for outpatient medicine—making the entire patient journey more accessible, transparent, and convenient, where clinical excellence and genuine human warmth go hand in hand.",
+      whyTitle: "Why Choose VELORA",
+      whySubtitle:
+        "Every detail of our clinics is thoughtfully designed to support your health with clarity and ease.",
+      whyCards: [
+        {
+          title: "Easy Appointment Booking",
+          desc: "Simple online scheduling with clear time slots and instant confirmation.",
+        },
+        {
+          title: "Access to Medical Specialties",
+          desc: "Coordinated multispecialty care under one roof across key clinical departments.",
+        },
+        {
+          title: "Trusted Healthcare Professionals",
+          desc: "Experienced, board-certified consultants dedicated to attentive care.",
+        },
+        {
+          title: "Patient-Friendly Experience",
+          desc: "Calm clinic environments designed for comfort, clarity, and unhurried visits.",
+        },
+      ],
+      ctaTitle: "Ready to Experience Thoughtful Care?",
+      ctaDesc:
+        "Explore our multispecialty consultants in New Cairo and Sheikh Zayed, and schedule your visit at a time that works for you.",
+      ctaPrimaryBtn: "Book an Appointment",
+      ctaSecondaryBtn: "Explore Our Doctors",
+    },
+    contact: {
+      eyebrow: "Patient Relations & Inquiries",
+      heroTitle: "We're Here to Help",
+      heroDesc:
+        "Whether you have questions about our clinical specialties, need assistance scheduling a consultation, or would like to connect with our patient care team, we are ready to assist you with clarity and care.",
+      heroPrimaryCta: "Send Us a Message",
+      heroSecondaryCta: "View Clinic Location",
+      heroImgAlt: "VELORA Health modern clinic reception and patient lounge",
+      cards: {
+        phoneTitle: "Phone Number",
+        phoneDesc: "Direct line for appointments and general inquiries.",
+        phoneValue: "+20 2 2810 5000",
+        phoneTel: "+20228105000",
+        hotlineLabel: "24/7 Urgent Triage: 19820",
+        emailTitle: "Email Address",
+        emailDesc: "Reach our patient coordination desk anytime.",
+        emailValue: "contact@velora-health.example",
+        addressTitle: "Clinic Address",
+        addressDesc: "Visit our main multispecialty medical center.",
+        addressValue: "Plot 17, North 90th Street, 5th Settlement, New Cairo",
+        hoursTitle: "Working Hours",
+        hoursDesc: "Outpatient clinics and diagnostic services.",
+        hoursValue: "Saturday – Thursday: 08:30 AM – 10:00 PM",
+      },
+      formTitle: "Send Us a Message",
+      formSubtitle:
+        "Complete the form below and a member of our care coordination team will review your inquiry.",
+      fields: {
+        fullName: "Full Name",
+        fullNamePlaceholder: "Enter your full name",
+        email: "Email Address",
+        emailPlaceholder: "name@example.com",
+        phone: "Phone Number",
+        phonePlaceholder: "+20 (0) 000 000 0000",
+        subject: "Subject",
+        subjectPlaceholder: "Select an inquiry type",
+        subjectOptions: [
+          { value: "appointment", label: "Appointment Scheduling Inquiry" },
+          { value: "specialty", label: "Medical Specialty Information" },
+          { value: "records", label: "Patient Portal & Medical Records" },
+          { value: "general", label: "General Patient Relations" },
+        ],
+        message: "Message",
+        messagePlaceholder: "How can our team assist you?",
+      },
+      errors: {
+        fullNameRequired: "Please enter your full name.",
+        emailRequired: "Please enter your email address.",
+        emailInvalid: "Please enter a valid email address.",
+        phoneRequired: "Please enter your phone number.",
+        subjectRequired: "Please select an inquiry subject.",
+        messageRequired: "Please enter your message (at least 10 characters).",
+      },
+      submitBtn: "Send Message",
+      submittingBtn: "Processing...",
+      success: {
+        title: "Your Message Has Been Sent!",
+        desc: "Thank you for contacting VELORA Health. We appreciate you reaching out to us.",
+        sendAnother: "Send Another Message",
+      },
+      noBackendNotice:
+        "Online form delivery is not yet connected to a live mail server in this environment. Please call our reception at +20 2 2810 5000 or our 24/7 hotline 19820 for direct assistance.",
+      locationEyebrow: "Our Location",
+      locationTitle: "VELORA Health — New Cairo Center",
+      locationAddress: "Plot 17, North 90th Street, 5th Settlement, New Cairo",
+      mapPlaceholderTitle: "VELORA Health Medical Center",
+      mapPlaceholderSub: "Interactive Map Placeholder",
+      facilityLabel: "Facility & Reception",
+      facilityValue: "Floors 2–5, Medical Arts Pavilion · Direct Tel: +20 2 2810 5000",
+      faqTitle: "Frequently Asked Questions",
+      faqSubtitle: "Helpful guidance on reaching our care team and navigating patient support.",
+      faqs: [
+        {
+          q: "How can I reach the VELORA Health care team?",
+          a: "You can reach our care coordination team by phone during working hours at +20 2 2810 5000, via our 24/7 urgent triage line at 19820, or through the contact details listed on this page.",
+        },
+        {
+          q: "Can I use this form to inquire about booking an appointment?",
+          a: "Yes, you can submit general scheduling questions here, or book a confirmed consultation slot directly through our online appointment booking page.",
+        },
+        {
+          q: "What should I expect after submitting an inquiry?",
+          a: "Once connected to our reception desk, our care coordination team reviews your inquiry details to direct you to the appropriate specialty or branch.",
+        },
+        {
+          q: "What patient support options are available at the clinic?",
+          a: "Our New Cairo and Sheikh Zayed centers offer on-site reception assistance, multidisciplinary care coordination, and 24/7 urgent triage support via 19820.",
+        },
+      ],
+      ctaTitle: "Ready to Schedule Your Visit?",
+      ctaDesc:
+        "Connect with our multispecialty physicians and experience calm, attentive healthcare tailored to your needs.",
+      ctaPrimaryBtn: "Book an Appointment",
+      ctaSecondaryBtn: "Explore Our Doctors",
+    },
     footer: {
       mission:
         "Elevating regional healthcare through modern multidisciplinary clinical excellence, compassionate patient navigation, and cutting-edge diagnostic facilities.",
@@ -531,6 +675,150 @@ export const TRANSLATIONS = {
       demoRecord2: "المسح الضوئي الرقمي ثلاثي الأبعاد للفم والأسنان (مراجعة: د. مريم عادل)",
       demoRecord3: "تقرير تتبع النمو والتطعيمات الوقائية للأطفال (مراجعة: د. نور الدين حسن)",
       close: "إغلاق البوابة",
+    },
+    about: {
+      eyebrow: "عن فيلورا هيلث",
+      heroTitle: "رعاية صحية مبنية على الوضوح والهدوء والثقة.",
+      heroDesc:
+        "في القاهرة والجيزة، تجمع فيلورا هيلث نخبة من الاستشاريين متعددي التخصصات داخل مساحات طبية هادئة بمستوى ضيافة راقٍ، صُممت لتجعل كل زيارة طبية متأنية وواضحة ومطمئنة.",
+      heroPrimaryCta: "تصفح الأطباء",
+      heroSecondaryCta: "احجز موعداً",
+      heroTrustBadge: "ملاذ إكلينيكي يضع المريض أولاً · استشارات متأنية",
+      heroImgAlt: "طبيب في فيلورا هيلث يستمع باهتمام لمريضة أثناء استشارة طبية في عيادة حديثة وهادئة",
+      storyEyebrow: "قصتنا",
+      storyTitle: "إعادة تصور رحلة المريض",
+      storyP1:
+        "تأسست فيلورا هيلث انطلاقاً من قناعة واضحة: الحصول على رعاية طبية متخصصة لا ينبغي أن يكون تجربة مرهقة أو متسرعة أو مجزأة. حرصنا على استبدال القلق التقليدي في المرافق الطبية بمساحات يغمرها الضوء الطبيعي والضيافة الهادئة والتواصل الواضح.",
+      storyP2:
+        "منذ لحظة حجز موعدك إلكترونياً وحتى استشارة المتابعة، تُبنى كل خطوة في مسار الرعاية حول راحتك ووضوح تجربتك. ومن خلال جمع التخصصات الطبية الرئيسية تحت سقف واحد في القاهرة الجديدة والشيخ زايد، نضمن للمرضى والعائلات رعاية متكاملة ومنسقة دون أي تعقيد.",
+      storyImgAlt: "صالة استقبال وضيافة هادئة ومريحة داخل مركز فيلورا هيلث الطبي",
+      missionTitle: "رسالتنا",
+      missionDesc:
+        "تسهيل الوصول إلى الرعاية الصحية المتخصصة في مصر عبر ربط المرضى بأطباء استشاريين معتمدين بكل سلاسة، وتقديم رعاية دقيقة قائمة على الأدلة في بيئة تحترم وقتك وراحة بالك.",
+      visionTitle: "رؤيتنا",
+      visionDesc:
+        "إرساء معيار إقليمي جديد لطب العيادات الخارجية، يجعل رحلة المريض أكثر سهولة وشفافية وراحة، حيث يجتمع التميز الطبي مع الدفء الإنساني الحقيقي.",
+      whyTitle: "لماذا تختار فيلورا",
+      whySubtitle:
+        "كل تفصيلة في عياداتنا مصممة بعناية لدعم صحتك بوضوح ويسر.",
+      whyCards: [
+        {
+          title: "حجز مواعيد سهل وسريع",
+          desc: "جدولة إلكترونية بسيطة بمواعيد واضحة وتأكيد فوري لحجزك.",
+        },
+        {
+          title: "تخصصات طبية متكاملة",
+          desc: "رعاية متعددة التخصصات ومنسقة تحت سقف واحد عبر أهم الأقسام الطبية.",
+        },
+        {
+          title: "نخبة من الأطباء الموثوقين",
+          desc: "استشاريون ذوو خبرة عالية وشهادات معتمدة مكرسون للرعاية المتأنية.",
+        },
+        {
+          title: "تجربة مريحة للمريض",
+          desc: "بيئات عيادات هادئة مصممة للراحة والوضوح وزيارات طبية غير متسرعة.",
+        },
+      ],
+      ctaTitle: "هل أنت مستعد لتجربة رعاية طبية متأنية؟",
+      ctaDesc:
+        "استكشف استشاريينا في مختلف التخصصات بالقاهرة الجديدة والشيخ زايد، وحدد موعد زيارتك في الوقت الذي يناسبك.",
+      ctaPrimaryBtn: "احجز موعداً",
+      ctaSecondaryBtn: "تصفح الأطباء",
+    },
+    contact: {
+      eyebrow: "علاقات المرضى والاستفسارات",
+      heroTitle: "نحن هنا لمساعدتك",
+      heroDesc:
+        "سواء كانت لديك استفسارات حول تخصصاتنا الطبية، أو كنت بحاجة إلى مساعدة في حجز استشارة، أو ترغب في التواصل مع فريق رعاية المرضى، فنحن جاهزون لمساعدتك بوضوح واهتمام.",
+      heroPrimaryCta: "أرسل لنا رسالة",
+      heroSecondaryCta: "عرض موقع العيادة",
+      heroImgAlt: "صالة استقبال واستشارة طبية حديثة في مركز فيلورا هيلث",
+      cards: {
+        phoneTitle: "رقم الهاتف",
+        phoneDesc: "خط مباشر للمواعيد والاستفسارات العامة.",
+        phoneValue: "+20 2 2810 5000",
+        phoneTel: "+20228105000",
+        hotlineLabel: "الطوارئ والتنسيق 24/7: 19820",
+        emailTitle: "البريد الإلكتروني",
+        emailDesc: "تواصل مع مكتب تنسيق المرضى في أي وقت.",
+        emailValue: "contact@velora-health.example",
+        addressTitle: "عنوان العيادة",
+        addressDesc: "تفضل بزيارة مركزنا الطبي الرئيسي متعدد التخصصات.",
+        addressValue: "قطعة 17، شارع التسعين الشمالي، التجمع الخامس، القاهرة الجديدة",
+        hoursTitle: "ساعات العمل",
+        hoursDesc: "العيادات الخارجية والخدمات التشخيصية.",
+        hoursValue: "السبت – الخميس: 08:30 صباحاً – 10:00 مساءً",
+      },
+      formTitle: "أرسل لنا رسالة",
+      formSubtitle:
+        "يرجى تعبئة النموذج أدناه ليقوم فريق تنسيق الرعاية بمراجعة استفسارك.",
+      fields: {
+        fullName: "الاسم الكامل",
+        fullNamePlaceholder: "أدخل اسمك الكامل",
+        email: "البريد الإلكتروني",
+        emailPlaceholder: "name@example.com",
+        phone: "رقم الهاتف",
+        phonePlaceholder: "+20 100 000 0000",
+        subject: "الموضوع",
+        subjectPlaceholder: "اختر نوع الاستفسار",
+        subjectOptions: [
+          { value: "appointment", label: "استفسار حول حجز موعد" },
+          { value: "specialty", label: "معلومات عن التخصصات الطبية" },
+          { value: "records", label: "بوابة المريض والسجلات الطبية" },
+          { value: "general", label: "استفسار عام لعلاقات المرضى" },
+        ],
+        message: "الرسالة",
+        messagePlaceholder: "كيف يمكن لفريقنا مساعدتك؟",
+      },
+      errors: {
+        fullNameRequired: "يرجى إدخال الاسم الكامل.",
+        emailRequired: "يرجى إدخال البريد الإلكتروني.",
+        emailInvalid: "يرجى إدخال بريد إلكتروني صحيح.",
+        phoneRequired: "يرجى إدخال رقم الهاتف.",
+        subjectRequired: "يرجى اختيار موضوع الاستفسار.",
+        messageRequired: "يرجى كتابة رسالتك (10 أحرف على الأقل).",
+      },
+      submitBtn: "إرسال الرسالة",
+      submittingBtn: "جاري المعالجة...",
+      success: {
+        title: "تم إرسال رسالتك بنجاح!",
+        desc: "شكراً لتواصلك مع فيلورا هيلث. نقدر تواصلك معنا وسعداء بخدمتك.",
+        sendAnother: "إرسال رسالة أخرى",
+      },
+      noBackendNotice:
+        "خدمة إرسال النموذج الإلكتروني غير متصلة بخادم بريد مباشر في هذه البيئة. يرجى الاتصال بمكتب الاستقبال على +20 2 2810 5000 أو الخط الساخن 19820 للمساعدة الفورية.",
+      locationEyebrow: "موقعنا",
+      locationTitle: "فيلورا هيلث — مركز القاهرة الجديدة",
+      locationAddress: "قطعة 17، شارع التسعين الشمالي، التجمع الخامس، القاهرة الجديدة",
+      mapPlaceholderTitle: "مركز فيلورا هيلث الطبي",
+      mapPlaceholderSub: "خريطة تفاعلية (نموذج عرض)",
+      facilityLabel: "المبنى والاستقبال",
+      facilityValue: "الطوابق 2–5، جناح الفنون الطبية · هاتف مباشر: +20 2 2810 5000",
+      faqTitle: "الأسئلة الشائعة",
+      faqSubtitle: "إرشادات مفيدة للتواصل مع فريق الرعاية والاستفادة من خدمات دعم المرضى.",
+      faqs: [
+        {
+          q: "كيف يمكنني التواصل مع فريق الرعاية في فيلورا هيلث؟",
+          a: "يمكنك التواصل مع فريق تنسيق الرعاية عبر الهاتف خلال ساعات العمل على +20 2 2810 5000، أو عبر خط الطوارئ على مدار الساعة 19820، أو من خلال بيانات التواصل الموضحة في هذه الصفحة.",
+        },
+        {
+          q: "هل يمكنني استخدام هذا النموذج للاستفسار عن حجز موعد؟",
+          a: "نعم، يمكنك إرسال استفسارات المواعيد العامة هنا، أو حجز موعد مؤكد مباشرة عبر صفحة حجز المواعيد الإلكترونية.",
+        },
+        {
+          q: "ماذا أتوقع بعد إرسال استفساري؟",
+          a: "عند تفعيل الاتصال المباشر بمكتب الاستقبال، يقوم فريق تنسيق الرعاية بمراجعة تفاصيل استفسارك لتوجيهك إلى التخصص أو الفرع المناسب.",
+        },
+        {
+          q: "ما خيارات دعم المرضى المتوفرة في العيادة؟",
+          a: "يوفر مركزا القاهرة الجديدة والشيخ زايد مساعدة استقبال ميدانية، وتنسيقاً طبياً متعدد التخصصات، وخط طوارئ وتنسيق سريع على مدار الساعة عبر الرقم 19820.",
+        },
+      ],
+      ctaTitle: "هل أنت مستعد لحجز زيارتك؟",
+      ctaDesc:
+        "تواصل مع أطبائنا متعددي التخصصات واختبر رعاية صحية هادئة ومخصصة لاحتياجاتك.",
+      ctaPrimaryBtn: "احجز موعداً",
+      ctaSecondaryBtn: "تصفح الأطباء",
     },
   },
 };

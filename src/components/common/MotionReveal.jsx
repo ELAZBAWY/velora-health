@@ -8,10 +8,21 @@ import React, { useRef, useState, useEffect } from "react";
  * Ensures zero content loss: immediately visible if reduced-motion or observer unsupported,
  * with a fallback timer guaranteeing rendering even if observer stalls.
  */
+const VARIANT_CLASS = {
+  default: "velora-reveal-init",
+  up: "velora-reveal-up",
+  "up-scale": "velora-reveal-up-scale",
+  scale: "velora-reveal-scale",
+  left: "velora-reveal-left",
+  right: "velora-reveal-right",
+  clip: "velora-reveal-clip",
+};
+
 export default function MotionReveal({
   children,
   className = "",
   delay = 0,
+  variant = "default",
   as: Component = "div",
   threshold = 0.05,
   rootMargin = "0px 0px -20px 0px",
@@ -36,10 +47,10 @@ export default function MotionReveal({
     const currentElem = domRef.current;
     if (!currentElem) return;
 
-    // 2. Fallback timeout: guarantee visibility within 800ms regardless of scroll
+    // 2. Fallback timeout: guarantee visibility regardless of scroll
     const fallbackTimer = setTimeout(() => {
       setIsRevealed(true);
-    }, 800);
+    }, 1100 + delay);
 
     // 3. Intersection Observer setup
     const observer = new IntersectionObserver(
@@ -69,12 +80,14 @@ export default function MotionReveal({
       }
       observer.disconnect();
     };
-  }, [threshold, rootMargin]);
+  }, [threshold, rootMargin, delay]);
+
+  const variantClass = VARIANT_CLASS[variant] || VARIANT_CLASS.default;
 
   return (
     <Component
       ref={domRef}
-      className={`velora-reveal-init ${isRevealed ? "velora-revealed" : ""} ${className}`}
+      className={`${variantClass} ${isRevealed ? "velora-revealed" : ""} ${className}`}
       style={{
         ...style,
         ...(delay ? { transitionDelay: `${delay}ms` } : {}),

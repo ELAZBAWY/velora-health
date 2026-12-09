@@ -39,8 +39,8 @@ export default function Navbar({ onBookAppointment, onFindDoctor, onOpenPortal }
     { label: tr.navbar.home, href: "/", active: pathname === "/" },
     { label: tr.navbar.specialties, href: "/#specialties", active: false },
     { label: tr.navbar.ourDoctors, href: "/#doctors", active: pathname.startsWith("/doctors") },
-    { label: tr.navbar.about, href: "/#about", active: false },
-    { label: tr.navbar.contact, href: "/#footer", active: false },
+    { label: tr.navbar.about, href: "/about", active: pathname === "/about" },
+    { label: tr.navbar.contact, href: "/contact", active: pathname === "/contact" },
   ];
 
   return (
